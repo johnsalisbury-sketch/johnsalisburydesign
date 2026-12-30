@@ -67,9 +67,7 @@ img{max-width:100%}
 
 /* The hang. --in is one real inch on the page, so every piece keeps its true size against the others. */
 .hang-box{container-type:inline-size}
-.hgroup{padding-top:14px;border-top:1px solid var(--g2)}
-.hgroup:first-child{border-top:0;padding-top:0}
-.hgroup>.lbl{display:block;color:var(--g4)}
+.hgroup+.hgroup .hang{padding-top:0}
 .hang{--in:calc(100cqw / 39.5);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
   column-gap:var(--in);row-gap:clamp(56px,7vw,104px);padding-block:clamp(28px,3.4vw,48px) clamp(72px,7.5vw,112px)}
 .hang+.hang{padding-top:0}
@@ -239,8 +237,8 @@ footer a{color:inherit;text-transform:none;letter-spacing:0;font-size:14px}
 @media (max-width:820px){
   .top{flex-wrap:wrap;row-gap:10px}
   .top nav{gap:18px}
-  .hgroup{--in:calc(100cqw / 13.4);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;column-gap:28px;row-gap:72px;padding-bottom:96px}
-  .hgroup>.lbl{flex:0 0 100%;margin-bottom:-36px}
+  .hgroup{--in:calc(100cqw / 13.4);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;column-gap:28px;row-gap:72px;padding-bottom:72px}
+  .hgroup:first-child{padding-top:36px}
   .hang{--in:calc(100cqw / 13.4);display:contents;column-gap:28px;row-gap:72px;justify-content:space-around}
   .open{grid-template-columns:minmax(0,1fr);row-gap:20px}
   .look,.spec dd{max-width:none}
@@ -365,7 +363,7 @@ const cm=p=>[p.w,p.h,p.d].filter(Boolean).map(v=>v<1?(v*2.54).toFixed(1):Math.ro
 const ask=p=>`mailto:${MAIL}?subject=${encodeURIComponent(p.id)}`;
 const by=no=>ART.find(p=>p.no===+no);
 
-/* The wall: grouped by shape, then largest to smallest. One inner list per row; numbers are piece numbers. */
+/* The wall: grouped by shape (names are not shown), then largest to smallest. One inner list per row; numbers are piece numbers. */
 const WALL=[
   ["Square",[[1,2,3,4],[5,6,7,8,9,10],[11,12,13,14,15,16,17,18]]],
   ["Upright",[[19,20,21,22],[23,24,25,26,27,28]]],
@@ -376,7 +374,7 @@ $("n").textContent=ART.length;
 const pieceHTML=(p,i)=>{ const [w,h]=p.views[0].wh;
   return `<button class="pc" type="button" id="no-${pad(p.no)}" data-no="${p.no}" style="--w:${p.w}" aria-expanded="false" aria-label="${p.id}. ${p.look} ${wh(p)}">
   <img src="${src(p.file,1)}" width="${w}" height="${h}" alt=""${i>7?' loading="lazy"':""} decoding="async"><span class="cp"><b>${p.id}</b><span>${p.status==="Sold"?"Sold":wh(p)}</span></span></button>`; };
-hang.innerHTML=WALL.map(([name,rows])=>`<section class="hgroup"><span class="lbl">${name}</span>${rows.map(l=>`<div class="hang">${l.map(n=>pieceHTML(by(n),order.indexOf(n))).join("")}</div>`).join("")}</section>`).join("");
+hang.innerHTML=WALL.map(([,rows])=>`<section class="hgroup">${rows.map(l=>`<div class="hang">${l.map(n=>pieceHTML(by(n),order.indexOf(n))).join("")}</div>`).join("")}</section>`).join("");
 
 /* ---- Views of one piece: front, angle, size ---- */
 const POD=`<svg viewBox="0 0 45 60.6" aria-hidden="true"><rect x=".5" y=".5" width="44" height="59.6" rx="17" fill="#fff" stroke="#a9a6a1" stroke-width=".7"/><path d="M27.5 .5v59.6" stroke="#a9a6a1" stroke-width=".5"/><path d="M27.5 19v23" stroke="#a9a6a1" stroke-width="1.6" stroke-linecap="round"/><circle cx="17" cy="30" r=".9" fill="#a9a6a1"/></svg>`;
