@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ramshackle Cardboard Constructions · John Salisbury</title>
+<meta name="claude:search" content="Ramshackle Cardboard Constructions, an artist's gallery page of 36 small pieces made from cut and layered shipping cardboard. Pieces hang on white at true relative scale; clicking one expands it in place with more views, materials, size and a way to ask about it, and there is a dark full-screen viewer.">
+<meta name="description" content="Ramshackle Cardboard Constructions by John Salisbury, made in Washington, D.C. Cut and layered by hand from shipping boxes, tape, labels and paperback pages.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Shared with index.html: tokens, header, intro, controls, full-screen viewer. */
+:root{
+  --paper:#ffffff;
+  --ink:#111110;
+  --g1:#f4f3f1;
+  --g2:#e4e2df;
+  --g3:#a9a6a1;
+  --g4:#64615c;
+  --accent:#f35f12;
+  --sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --fs-bg:#111110;
+  --fs-frame:#1c1c1a;
+  --fs-line:#2a2a27;
+  --fs-text:#d6d3cd;
+  --fs-dim:#8d8a84;
+  --ease:cubic-bezier(.2,.75,.1,1);
+  --dur:.7s;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:clamp(0px,2.5vw,40px)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.tbd{color:var(--g4);border-bottom:1px dashed var(--g3)}
+
+
+body{margin:0;padding-top:env(safe-area-inset-top,0px)}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Header */
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-block:28px}
+.top .name{font-weight:700}
+.top nav{display:flex;gap:24px}
+.top nav a{color:var(--g4);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+
+.top nav a[aria-current]{color:var(--ink);font-weight:600}
+.intro{padding-block:clamp(28px,5vw,72px) clamp(28px,4vw,56px);display:grid;gap:22px}
+.intro h1{margin:0;font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.18;font-weight:500;letter-spacing:-.02em;max-width:36ch;text-wrap:balance}
+.intro h1 b{font-weight:700;color:var(--accent)}
+
+.intro p{margin:0;max-width:56ch;font-size:17px;line-height:1.5;color:var(--g4);text-wrap:pretty}
+.group-label{display:flex;justify-content:space-between;padding-block:14px;border-top:2px solid var(--ink);color:var(--g4)}
+
+
+
+.intro .made{color:var(--accent);font-size:clamp(1.25rem,1.7vw,1.5rem);font-weight:600;line-height:1.3}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,56ch));gap:16px clamp(28px,4vw,64px);margin-top:clamp(20px,2.4vw,36px)}
+.story p{color:var(--ink)}
+@media (max-width:820px){.story{grid-template-columns:minmax(0,1fr)}}
+
+/* The hang. --in is one real inch on the page, so every piece keeps its true size against the others. */
+.hang-box{container-type:inline-size}
+.hgroup{padding-top:14px;border-top:1px solid var(--g2)}
+.hgroup:first-child{border-top:0;padding-top:0}
+.hgroup>.lbl{display:block;color:var(--g4)}
+.hang{--in:calc(100cqw / 39.5);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+  column-gap:var(--in);row-gap:clamp(56px,7vw,104px);padding-block:clamp(28px,3.4vw,48px) clamp(72px,7.5vw,112px)}
+.hang+.hang{padding-top:0}
+.pc{position:relative;flex:0 0 auto;width:calc(var(--w) * var(--in));display:block}
+.pc img{display:block;width:100%;height:auto;filter:drop-shadow(0 1px 1px rgba(17,17,16,.22)) drop-shadow(0 10px 12px rgba(17,17,16,.2));
+  transition:transform .6s var(--ease),filter .6s var(--ease),opacity .35s}
+.pc .cp{position:absolute;top:calc(100% + 14px);left:0;white-space:nowrap;text-align:left;color:var(--g4);font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums;transition:color .2s}
+.pc .cp b{display:block;color:var(--ink);font-weight:600;transition:color .2s}
+.pc .cp span{opacity:0;transition:opacity .25s}
+.pc:hover .cp span,.pc:focus-visible .cp span{opacity:1}
+.pc:hover img{transform:translateY(-6px);filter:drop-shadow(0 1px 1px rgba(17,17,16,.16)) drop-shadow(0 20px 20px rgba(17,17,16,.2))}
+.pc:hover .cp b,.pc.on .cp b{color:var(--accent)}
+.pc.on img{opacity:.14;filter:none;transform:none}
+.pc::after{content:"";position:absolute;inset:-10px;min-height:44px}
+@media (hover:none){.pc .cp span{opacity:1}}
+
+/* Expanded piece: same proportions and behaviour as an open story on the work page */
+.open{flex:0 0 100%;display:grid;grid-template-columns:2.2fr 1fr;column-gap:28px;padding-block:24px;border-top:2px solid var(--ink);border-bottom:1px solid var(--g2);align-items:start}
+.media{min-width:0;position:relative}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:2px}
+.track::-webkit-scrollbar{display:none}
+.stage{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0;aspect-ratio:16/10;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:2px;
+  container-type:inline-size;background:linear-gradient(#f2f2f2,#fafafa 15%,#fff 45%);cursor:zoom-in}
+.stage>img{display:block;height:auto;
+  filter:drop-shadow(0 .1cqw .15cqw rgba(17,17,16,.25)) drop-shadow(0 1.6cqw 1.8cqw rgba(17,17,16,.2))}
+.stage>img.photo{border-radius:.6cqw;filter:none;box-shadow:0 .15cqw .4cqw rgba(17,17,16,.1),0 1.2cqw 2.4cqw -1cqw rgba(17,17,16,.28)}
+.flying .track{overflow:visible}
+.flying .stage{overflow:visible}
+.flying .stage:not(:first-child){visibility:hidden}
+.flying .stage:first-child>img{position:relative;z-index:5}
+.text{min-width:0;display:flex;flex-direction:column;gap:10px;animation:txt .6s .18s both var(--ease)}
+@keyframes txt{from{opacity:0;transform:translateX(-16px)}}
+.tag{color:var(--g4)}
+.co{margin:0;font-size:clamp(1.6rem,2.1vw,2.1rem);font-weight:600;line-height:.95;color:var(--accent);font-variant-numeric:tabular-nums}
+.look{margin:4px 0 0;font-size:17px;line-height:1.45;max-width:30ch;text-wrap:pretty}
+.spec{margin:14px 0 0;display:grid;gap:14px}
+.spec dt{color:var(--g4)}
+.spec dd{margin:2px 0 0;font-size:14.5px;line-height:1.5;max-width:40ch;text-wrap:pretty}
+.ask{margin-top:18px;display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;padding:12px 20px;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.ask:hover{background:var(--ink);color:#fff}
+.controls{display:flex;align-items:center;gap:6px;padding-block:22px 4px}
+.controls button{width:40px;height:40px;border:1px solid var(--g2);border-radius:50%;display:grid;place-items:center;transition:border-color .2s}
+.controls button:hover{border-color:var(--ink)}
+.controls .count{margin-inline:8px;color:var(--g4);font-variant-numeric:tabular-nums;min-width:5.5ch}
+.controls .close{margin-left:auto;width:auto;padding-inline:16px;border-radius:20px}
+
+.detail .story{margin-top:22px;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:600;transition:background .2s,color .2s}
+.detail .story:hover{background:var(--ink);color:#fff}
+.controls .ql{color:var(--g4);margin-right:6px}
+.controls{padding-block:18px 4px}
+
+.controls{flex-wrap:wrap}
+.controls button{text-align:center}
+.single .prev,.single .next,.single .count{display:none}
+.controls .fsbtn{width:auto;padding-inline:16px;border-radius:20px}
+
+/* On the real tabletop: the photo fills the frame */
+.stage>img.bg,.fs .fs-frame.stage>img.bg{width:100%;height:100%;object-fit:cover;filter:none}
+.fs .fs-frame.stage img.bg{object-fit:cover}
+
+/* Size view: piece and AirPods case drawn at one scale */
+.scale{display:flex;align-items:flex-end;justify-content:center;gap:7cqw}
+.scale figure{margin:0;position:relative}
+.scale img{display:block;width:100%;height:auto;filter:drop-shadow(0 .8cqw 1cqw rgba(17,17,16,.18))}
+.dw,.dh{position:absolute;color:var(--ink);font-size:max(11px,1.35cqw);line-height:1;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:.7em}
+.dw{left:0;right:0;top:calc(100% + 1.6cqw)}
+.dh{top:0;bottom:0;right:calc(100% + 1.6cqw);flex-direction:column}
+.dw::before,.dw::after{content:"";flex:1;height:1px;background:var(--g3)}
+.dh::before,.dh::after{content:"";flex:1;width:1px;background:var(--g3)}
+.pod svg{display:block;width:100%;height:auto;overflow:visible}
+.pod figcaption{position:absolute;top:calc(100% + 1.6cqw);left:50%;transform:translateX(-50%);text-align:center;color:var(--g4);font-size:max(10px,1.15cqw);line-height:1.25;white-space:nowrap}
+
+/* Full screen viewer: image on the left, story panel on the right */
+.fs{position:fixed;inset:0;z-index:50;background:var(--fs-bg);color:var(--fs-text);
+  --gap:0px;
+  --fw:min(calc((100vw - 56px - 400px - var(--gap)) * .8),calc((100vh - 56px) * 1.28));
+  display:grid;grid-template-columns:var(--fw) minmax(300px,400px);column-gap:var(--gap);justify-content:center;
+  padding:max(28px,env(safe-area-inset-top,0px)) max(28px,env(safe-area-inset-right,0px)) max(28px,env(safe-area-inset-bottom,0px)) max(28px,env(safe-area-inset-left,0px));
+  align-content:center;align-items:start;
+  opacity:0;transition:opacity .45s var(--ease)}
+.fs.show{opacity:1}
+.fs .tbd{color:var(--fs-dim);border-color:var(--fs-dim)}
+.fs-stage{min-width:0;min-height:0;display:flex}
+.fs-track{flex:1;min-width:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.fs-track::-webkit-scrollbar{display:none}
+.fs-slide{flex:0 0 100%;scroll-snap-align:start;display:grid;place-items:start center}
+.fs-frame{width:100%;aspect-ratio:16/10;position:relative;border-radius:2px;
+  background-color:var(--fs-frame);background-image:repeating-linear-gradient(135deg,transparent 0 11px,var(--fs-line) 11px 12px)}
+.fs-frame.has-img{background:transparent;max-width:var(--natural-w,100%)}
+.fs-frame .k{position:absolute;top:16px;left:18px;right:18px;color:var(--fs-dim)}
+
+.fs-panel{min-width:0;align-self:start;height:calc(var(--fw) / 1.6);max-height:calc(100vh - 56px);overflow:auto;display:flex;flex-direction:column;gap:30px;
+  padding:clamp(22px,2vw,32px);background:rgba(243,95,18,.05);border-radius:0 2px 2px 0;scrollbar-width:thin}
+.fs-frame,.fs-frame img{border-radius:2px 0 0 2px}
+.fs-nav{margin-top:auto;flex:none}
+.fs-panel{overflow:hidden}
+.fs-panel>.fs-top,.fs-panel>div:nth-child(2){flex:none}
+.fs-panel{gap:20px}
+.fs-body{flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start;scrollbar-width:thin;scrollbar-color:var(--fs-line) transparent;padding-right:4px}
+.fs-body>h2{position:sticky;top:0;z-index:1;padding-bottom:10px;margin-bottom:-10px;background:linear-gradient(#1c1510 80%,rgba(28,21,16,0))}
+.fs-body.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 32px),transparent);mask-image:linear-gradient(#000 calc(100% - 32px),transparent)}
+.fs-nav button:disabled{opacity:.3;cursor:default;border-color:var(--fs-line)!important}
+.fs-nav #fsNext.pill{padding-inline:18px;gap:10px;display:flex;align-items:center;font:600 13px/1 var(--sans);letter-spacing:.02em;background:var(--accent);border-color:var(--accent);color:var(--ink);max-width:260px}
+.fs-nav #fsNext.pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-nav #fsNext.pill:hover{border-color:#fff}
+
+.fs-panel{transition:opacity .4s .14s,transform .55s .1s var(--ease)}
+.fs:not(.show) .fs-panel{opacity:0;transform:translateX(-28px);transition-delay:0s}
+.fs-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.fs-co{color:var(--accent);font-weight:600}
+.fs-close{height:36px;padding-inline:14px;border:1px solid var(--fs-line);border-radius:18px;color:var(--fs-text);transition:border-color .2s}
+.fs-close:hover{border-color:var(--fs-text)}
+.fs-count{font-size:clamp(44px,4.4vw,64px);font-weight:500;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fs-count span{font-size:.3em;font-weight:500;color:var(--fs-dim);letter-spacing:.08em;margin-left:.5em;vertical-align:.9em}
+.fs-prog{display:flex;gap:4px;margin-top:16px}
+.fs-prog i{flex:1;height:2px;background:var(--fs-line);transition:background .3s}
+.fs-prog i.on{background:var(--accent)}
+.fs-body{display:grid;gap:14px;transition:opacity .2s}
+.fs-body.swap{opacity:0}
+.fs-body h2{margin:0;font-size:clamp(22px,1.9vw,28px);font-weight:600;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.fs-body p{margin:0;font-size:15.5px;line-height:1.55;color:var(--fs-dim);max-width:44ch}
+.fs-body ol{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--fs-line)}
+.fs-body li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--fs-line);font-size:15px;line-height:1.45;color:var(--fs-text);transition:color .2s}
+.fs-body li b{flex:0 0 24px;height:24px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-size:12px;font-weight:600;
+  display:grid;place-items:center;transform:translateY(-2px);transition:background .2s,color .2s}
+.fs-body li.hl b{background:var(--accent);color:var(--ink)}
+.fs-nav{display:flex;align-items:center;gap:8px}
+.fs-nav button{height:44px;min-width:44px;border:1px solid var(--fs-line);border-radius:22px;display:grid;place-items:center;color:var(--fs-text);transition:border-color .2s}
+.fs-nav button:hover{border-color:var(--fs-text)}
+.fs-nav .fs-info{margin-left:auto;padding-inline:16px}
+
+
+.fs-frame.stage{background:linear-gradient(#f2f2f2,#fafafa 15%,#fff 45%);cursor:pointer;flex:none}
+.fs .fs-frame.stage img{position:static;border-radius:0;object-fit:fill}
+.fs .fs-frame.stage>img{height:auto}
+.fs .fs-frame.stage>img.photo{border-radius:.6cqw}
+.fs .scale img{width:100%;height:auto}
+.fs .spec{margin-top:4px;gap:18px}
+.fs .spec dt{color:var(--fs-dim)}
+.fs .spec dd{font-size:15px;color:var(--fs-text)}
+.fs-body p{color:var(--fs-text)}
+.fs-body>h2{color:#fff}
+.fs-body .ask{margin-top:6px}
+.fs-body .ask:hover{background:#fff;color:var(--ink)}
+
+/* Closing: orange bar, as on the work page */
+.stack{--bar:10px;position:relative;display:grid;grid-template-columns:minmax(14rem,24rem) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:end;padding-block:calc(var(--bar) + clamp(28px,3.5vw,52px)) clamp(28px,3.5vw,52px)}
+.stack::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--bar);background:var(--accent)}
+.stack img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.stack h2{margin:0 0 16px;font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.15;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+.stack p{margin:0 0 1em;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.5;max-width:52ch;text-wrap:pretty}
+.stack .ask{margin-top:6px;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:28px 48px;color:var(--g4);border-top:1px solid var(--g2)}
+footer a{color:inherit;text-transform:none;letter-spacing:0;font-size:14px}
+
+@media (max-width:820px){
+  .fs{grid-template-columns:1fr;justify-content:stretch;grid-template-rows:auto auto;align-content:start;row-gap:24px;overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .fs-panel{align-self:start;height:auto;max-height:none;overflow:visible;gap:22px;border-radius:0 0 2px 2px}
+  .fs-frame,.fs-frame img{border-radius:2px 2px 0 0}
+  .fs-frame{width:100%}
+  .fs-slide{place-items:start center}
+  .fs-frame .tag{font-size:11px;gap:6px}
+  .fs-frame .tag b{flex-basis:18px;height:18px;font-size:10px}
+}
+
+
+@media (max-width:820px){
+  .top{flex-wrap:wrap;row-gap:10px}
+  .top nav{gap:18px}
+  .hgroup{--in:calc(100cqw / 13.4);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;column-gap:28px;row-gap:72px;padding-bottom:96px}
+  .hgroup>.lbl{flex:0 0 100%;margin-bottom:-36px}
+  .hang{--in:calc(100cqw / 13.4);display:contents;column-gap:28px;row-gap:72px;justify-content:space-around}
+  .open{grid-template-columns:minmax(0,1fr);row-gap:20px}
+  .look,.spec dd{max-width:none}
+  .stage{aspect-ratio:5/4}
+  .controls{position:sticky;bottom:0;background:var(--paper);padding-block:12px}
+  .single .prev,.single .next,.single .count{display:none}
+.controls .fsbtn{display:none}
+  .stack{grid-template-columns:minmax(0,1fr)}
+  .stack img{max-width:420px}
+  .fs{grid-template-columns:minmax(0,1fr);grid-template-rows:max-content max-content}
+  .fs-stage{display:block;min-height:auto}
+  .fs-frame.stage{aspect-ratio:1;width:100%}
+  .fs-panel{overflow:visible;padding-inline:0;background:none}
+  .fs-body{overflow:visible}
+  .fs-body>h2{background:none;position:static}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="/" style="color:inherit;text-decoration:none">John Salisbury</a>
+    <nav class="lbl" aria-label="Site"><a href="/#work">Work</a><a href="/art" aria-current="page">Art</a><a href="/#about">About</a></nav>
+  </header>
+
+  <section class="intro">
+    <h1>Ramshackle Cardboard Constructions</h1>
+    <p class="made">Made in Washington, D.C.</p>
+    <div class="story">
+      <p>I made these cardboard compositions while I was in Washington, D.C., accompanying my wife to the Smithsonian. They began as a distraction from my usual digital design work, and as a use for the shipping boxes that had started piling up. The boxes became source material for collage: small, fun explorations that turned into an interesting practice.</p>
+      <p>They also grew out of a frame-making class, where I learned to build real wood frames. With no wood on hand, I used similar techniques in cardboard, building boxes that work almost like frames. In some, I cut holes into the original cardboard and embedded other pieces in them. Then I collaged more cardboard and paper over the top.</p>
+    </div>
+  </section>
+
+  <main id="art">
+    <div class="group-label lbl"><span>Shown at true relative scale</span><span id="n"></span></div>
+    <div class="hang-box" id="hang"></div>
+  </main>
+
+  <section class="stack" id="ask">
+    <img src="img/art/stack.webp" alt="The constructions stacked on a studio chair" loading="lazy" width="1050" height="1400">
+    <div>
+      <h2>See one you'd like to live with?</h2>
+      <p>Each construction is one of a kind and made by hand. I'm getting ready to offer them for sale. Write to me with its number and I'll tell you more about the piece.</p>
+      <a class="ask" href="mailto:johnsalisbury5@gmail.com?subject=Ramshackle%20Cardboard%20Constructions">johnsalisbury5@gmail.com</a>
+    </div>
+  </section>
+
+  <footer class="lbl">
+    <span>John Salisbury</span>
+    <a href="mailto:johnsalisbury5@gmail.com">johnsalisbury5@gmail.com</a>
+  </footer>
+</div>
+
+<div class="fs" id="fs" hidden role="dialog" aria-modal="true" aria-label="Full screen view">
+  <div class="fs-stage"><div class="fs-track" id="fsTrack"></div></div>
+  <aside class="fs-panel" aria-live="polite">
+    <div class="fs-top"><span class="fs-co lbl" id="fsId"></span><button class="fs-close lbl" id="fsClose" type="button">Close</button></div>
+    <div><div class="fs-count" id="fsCount"></div><div class="fs-prog" id="fsProg"></div></div>
+    <div class="fs-body" id="fsBody"></div>
+    <div class="fs-nav">
+      <button id="fsPrev" type="button" aria-label="Previous view">←</button>
+      <button id="fsNext" type="button" aria-label="Next view"><span>→</span></button>
+    </div>
+  </aside>
+</div>
+
+<script>
+/* One line per piece. Sizes are inches, estimated from the AirPods case in each photo (est:1 = no case in frame).
+   To sell a piece, fill in price ("$180") and status ("Available" or "Sold"); both stay hidden while empty.
+   file is the original photo number (IMG_0930 = 930). Reordering the lines re-hangs the wall; no is the piece's number. */
+const ART = [
+  {"id": "RCC_DC_01", "no": 1, "file": 961, "w": 8.5, "h": 9, "d": 1.25, "look": "A flat blue field torn open beside a cut shipping label.", "mat": "Corrugated cardboard, printed blue cardboard, shipping label, box maker's stamp, brown tape frame", "price": "", "status": "", "views": [{"src": 961, "wh": [1844, 2000], "bg": 1}, {"src": 962, "wh": [1549, 2000], "bg": 1}]},
+  {"id": "RCC_DC_02", "no": 2, "file": 959, "w": 8.5, "h": 8.5, "d": 1, "look": "Red, purple and yellow shapes pivot around a triangle of printed board.", "mat": "Printed corrugated cardboard, colored packaging, paperback index page, brown tape, foil tape, white paper", "price": "", "status": "", "views": [{"src": 959, "wh": [1997, 2000], "bg": 1}, {"src": 960, "wh": [2000, 1416], "bg": 1}]},
+  {"id": "RCC_DC_03", "no": 3, "file": 963, "w": 8.5, "h": 8.5, "d": 1.25, "look": "A square frame looks through to a red target.", "mat": "Corrugated cardboard, printed shipping boxes, orange and blue tape edges, printed paper strip", "price": "", "status": "", "views": [{"src": 963, "wh": [2000, 1913], "bg": 1}, {"src": 964, "wh": [1532, 2000], "bg": 1}]},
+  {"id": "RCC_DC_04", "no": 4, "file": 953, "w": 8.5, "h": 8.5, "d": 1, "look": "An open tray crossed by blue rails, with one wall standing up.", "mat": "Corrugated cardboard tray, blue packing strips, shipping labels, orange tape", "price": "", "status": "", "views": [{"src": 953, "wh": [2000, 1988], "bg": 1}, {"src": 954, "wh": [1626, 2000], "bg": 1}]},
+  {"id": "RCC_DC_05", "no": 5, "file": 969, "w": 7.5, "h": 6.5, "d": 1, "look": "A matchbook, a paper dot and a tab that breaks the edge.", "mat": "Printed corrugated cardboard, matchbook, paperback index page, red cardboard, white paper", "price": "", "status": "", "views": [{"src": 969, "wh": [2000, 1684], "bg": 1}, {"src": 970, "wh": [1448, 2000], "bg": 1}]},
+  {"id": "RCC_DC_06", "no": 6, "file": 967, "w": 6, "h": 6, "d": 1, "look": "A parking ticket, a blue panel and a round paper seal.", "mat": "Corrugated cardboard, parking ticket, printed blue cardboard, yellow strips, orange tape", "price": "", "status": "", "views": [{"src": 967, "wh": [1962, 2000], "bg": 1}, {"src": 968, "wh": [1560, 2000], "bg": 1}]},
+  {"id": "RCC_DC_07", "no": 7, "file": 971, "w": 6, "h": 6, "d": 1.25, "look": "Small raised blocks scattered around a cut-up red sign.", "mat": "Corrugated cardboard, printed packaging, torn magazine and book paper", "price": "", "status": "", "views": [{"src": 971, "wh": [1927, 2000], "bg": 1}, {"src": 972, "wh": [1434, 2000], "bg": 1}, {"src": 973, "wh": [1449, 2000], "photo": 1}]},
+  {"id": "RCC_DC_08", "no": 8, "file": 974, "w": 5.25, "h": 5.25, "d": 1.25, "look": "A red bar, a printed flame and a dotted scrap swinging loose.", "mat": "Printed corrugated cardboard, red cardboard, yellow strip", "price": "", "status": "", "views": [{"src": 974, "wh": [1729, 1729], "bg": 1}, {"src": 975, "wh": [1493, 2000], "bg": 1}, {"src": 976, "wh": [1391, 2000], "photo": 1}]},
+  {"id": "RCC_DC_09", "no": 9, "file": 983, "w": 5, "h": 5.25, "d": 1.25, "look": "A striped shadow leans away from a block of type.", "mat": "Printed corrugated cardboard, yellow tape", "price": "", "status": "", "views": [{"src": 983, "wh": [1725, 1780], "bg": 1}, {"src": 984, "wh": [1477, 2000], "bg": 1}]},
+  {"id": "RCC_DC_10", "no": 10, "file": 987, "w": 4.5, "h": 4.5, "d": null, "look": "A torn band of red warning type wraps the box.", "mat": "Corrugated cardboard, printed warning tape, red paper, corrugated chip", "price": "", "status": "", "views": [{"src": 987, "wh": [1791, 1838], "bg": 1}]},
+  {"id": "RCC_DC_11", "no": 11, "file": 990, "w": 4.5, "h": 4.5, "d": 1, "look": "A single white letterform cut from a blue box.", "mat": "Corrugated cardboard, printed blue cardboard, brown and paper tape, white paper, orange chip", "price": "", "status": "", "views": [{"src": 990, "wh": [1777, 1785], "bg": 1}, {"src": 991, "wh": [1576, 2000], "photo": 1}]},
+  {"id": "RCC_DC_12", "no": 12, "file": 1005, "w": 4, "h": 4.5, "d": 1.5, "look": "A blue sleeve with a cut arrow slides over the box behind it.", "mat": "Corrugated cardboard, printed blue cardboard, yellow paper squares, orange tape, thread", "price": "", "status": "", "views": [{"src": 1005, "wh": [1465, 1578], "bg": 1}, {"src": 1006, "wh": [1340, 1464], "bg": 1}]},
+  {"id": "RCC_DC_13", "no": 13, "file": 988, "w": 4.25, "h": 4.25, "d": 1, "look": "An orange tab bridges a window cut into the lid.", "mat": "Corrugated cardboard, printed orange tape, barcode, paperback page, blue, red and yellow strips", "price": "", "status": "", "views": [{"src": 988, "wh": [1572, 1555], "bg": 1}, {"src": 989, "wh": [1366, 1729], "bg": 1}]},
+  {"id": "RCC_DC_14", "no": 14, "file": 985, "w": 4.25, "h": 4.25, "d": 1, "look": "Blue letters cut up and boxed back in with tape.", "mat": "Corrugated cardboard, printed box lettering, blue label, orange tape, white paper, brown tape", "price": "", "status": "", "views": [{"src": 985, "wh": [1550, 1567], "bg": 1}, {"src": 986, "wh": [1464, 1934], "bg": 1}]},
+  {"id": "RCC_DC_15", "no": 15, "file": 979, "w": 4.25, "h": 4.25, "d": 1, "look": "FRAGILE, broken in three and strapped back on with an orange band.", "mat": "Corrugated cardboard, printed FRAGILE box panels, barcode, orange band", "price": "", "status": "", "views": [{"src": 979, "wh": [1576, 1536], "bg": 1}, {"src": 980, "wh": [1785, 1469], "bg": 1}]},
+  {"id": "RCC_DC_16", "no": 16, "file": 992, "w": 4, "h": 4.25, "d": 1, "look": "Red arcs slip under a cardboard bar.", "mat": "Corrugated cardboard, printed red packaging, blue and yellow strips, brown tape", "price": "", "status": "", "views": [{"src": 992, "wh": [1584, 1660], "bg": 1}, {"src": 993, "wh": [1729, 2000], "bg": 1}]},
+  {"id": "RCC_DC_17", "no": 17, "file": 981, "w": 3.5, "h": 4.25, "d": 1.25, "look": "A white window with one red square in and one red square out.", "mat": "Corrugated cardboard, white paint, red cardboard, torn tape over blue, colored packaging", "price": "", "status": "", "views": [{"src": 981, "wh": [1517, 1784], "bg": 1}, {"src": 982, "wh": [1523, 1975], "bg": 1}]},
+  {"id": "RCC_DC_18", "no": 18, "file": 996, "w": 3.25, "h": 3.25, "d": 1, "look": "A torn blue panel set into a whitewashed box.", "mat": "Corrugated cardboard, white paint, printed blue cardboard, yellow strip", "price": "", "status": "", "views": [{"src": 996, "wh": [1456, 1423], "bg": 1}, {"src": 997, "wh": [1211, 1340], "bg": 1}]},
+  {"id": "RCC_DC_19", "no": 19, "file": 934, "w": 8, "h": 13, "d": 1, "look": "The top layer is peeled back in a wedge to show the corrugation.", "mat": "Peeled corrugated cardboard, printed shipping box, FRAGILE tape, shipping label, white paint", "price": "", "status": "", "views": [{"src": 934, "wh": [1275, 2000], "bg": 1}, {"src": 935, "wh": [1096, 2000], "bg": 1}]},
+  {"id": "RCC_DC_20", "no": 20, "file": 930, "w": 9.5, "h": 12.5, "d": 1.25, "look": "Two red bars and a white one cross a field of rubbed lettering.", "mat": "Printed takeout-bag paper over corrugated cardboard, red and white cardboard strips, shipping-label scrap, rubbed black and white marks", "price": "", "status": "", "views": [{"src": 930, "wh": [1543, 2000], "bg": 1}, {"src": 931, "wh": [1097, 2000], "bg": 1}]},
+  {"id": "RCC_DC_21", "no": 21, "file": 945, "w": 6.5, "h": 9, "d": 1.25, "look": "French safety instructions cut on the diagonal by bare board and blue.", "mat": "Printed corrugated cardboard, printed blue cardboard, brown tape, red and white chips", "price": "", "status": "", "views": [{"src": 945, "wh": [1519, 2000], "bg": 1}, {"src": 946, "wh": [1096, 2000], "bg": 1}]},
+  {"id": "RCC_DC_22", "no": 22, "file": 951, "w": 6, "h": 9, "d": 0.5, "look": "A torn paperback page faces bare board and a pink scribble.", "mat": "Cardboard, paperback page, blue cardboard strip, orange tape, masking tape, pink marker", "price": "", "status": "", "views": [{"src": 951, "wh": [1393, 2000], "bg": 1}, {"src": 952, "wh": [1066, 2000], "bg": 1}]},
+  {"id": "RCC_DC_23", "no": 23, "file": 940, "w": 5, "h": 12.5, "d": 1, "look": "A long box with a second, smaller box riding on it.", "mat": "Corrugated cardboard, printed holiday tape, printed paper, blue marker, cut cardboard strips", "price": "", "status": "", "views": [{"src": 940, "wh": [832, 2000], "bg": 1}, {"src": 941, "wh": [774, 2000], "bg": 1}]},
+  {"id": "RCC_DC_24", "no": 24, "file": 942, "w": 4, "h": 10.5, "d": 1.25, "look": "A long box with a ledge, wrapped in red and blue shipping marks.", "mat": "Corrugated cardboard, printed shipping boxes, blue label, paper tape", "price": "", "status": "", "views": [{"src": 942, "wh": [768, 2000], "bg": 1}, {"src": 943, "wh": [823, 2000], "bg": 1}, {"src": 944, "wh": [924, 2000], "photo": 1}], "est": 1},
+  {"id": "RCC_DC_25", "no": 25, "file": 1008, "w": 4, "h": 9, "d": 0.25, "look": "A takeout bag folded flat into a figure, with the order slip still on it.", "mat": "Folded takeout-bag paper, printed order receipt", "price": "", "status": "", "views": [{"src": 1008, "wh": [885, 2000], "bg": 1}], "one": 1},
+  {"id": "RCC_DC_26", "no": 26, "file": 999, "w": 3.5, "h": 8, "d": 1.5, "look": "A leaning wedge with one red strap and two printed arrows.", "mat": "Corrugated cardboard, red strip, printed paper edging, white and blue paper", "price": "", "status": "", "views": [{"src": 999, "wh": [821, 2000], "bg": 1}, {"src": 998, "wh": [1014, 2000], "bg": 1}]},
+  {"id": "RCC_DC_27", "no": 27, "file": 949, "w": 6.5, "h": 8, "d": 0.5, "look": "A corrugated parallelogram throws a red shadow over large numerals.", "mat": "Cardboard, printed numerals, blue cardboard strip, barcode label, red paint, packing tape", "price": "", "status": "", "views": [{"src": 949, "wh": [1638, 2000], "bg": 1}, {"src": 950, "wh": [1426, 2000], "bg": 1}]},
+  {"id": "RCC_DC_28", "no": 28, "file": 947, "w": 6.5, "h": 7.5, "d": 1, "look": "One patch of green type on an almost empty box.", "mat": "Corrugated cardboard, printed green packaging, orange tape, peeled layer", "price": "", "status": "", "views": [{"src": 947, "wh": [1737, 2000], "bg": 1}, {"src": 948, "wh": [1473, 2000], "photo": 1}]},
+  {"id": "RCC_DC_29", "no": 29, "file": 936, "w": 12, "h": 7, "d": 1.25, "look": "A raised cardboard frame holds a red and blue X.", "mat": "Corrugated cardboard, printed packing tape, red and blue cardboard strips, printed blue cardboard", "price": "", "status": "", "views": [{"src": 936, "wh": [2000, 1183], "bg": 1}, {"src": 937, "wh": [2000, 1151], "bg": 1}]},
+  {"id": "RCC_DC_30", "no": 30, "file": 932, "w": 11.5, "h": 7, "d": 1.5, "look": "A shallow open box, strapped down the middle, with parts floating inside.", "mat": "Corrugated cardboard box, printed packaging, blue-edged strap, red and green strips, black tape", "price": "", "status": "", "views": [{"src": 932, "wh": [2000, 1235], "bg": 1}, {"src": 933, "wh": [2000, 1410], "photo": 1}]},
+  {"id": "RCC_DC_31", "no": 31, "file": 1001, "w": 10, "h": 6, "d": null, "look": "A hinged pair of panels that stands open like a book.", "mat": "Cardboard, paperback pages, printed packaging, blue and red strips, box maker's stamp", "price": "", "status": "", "views": [{"src": 1001, "wh": [2000, 1174], "bg": 1}, {"src": 1002, "wh": [2000, 1628], "photo": 1}]},
+  {"id": "RCC_DC_32", "no": 32, "file": 955, "w": 8.5, "h": 6.5, "d": 1.25, "look": "A red and white bar laid across a black arc and shipping type.", "mat": "Printed corrugated cardboard, red and white painted strip, printed tape, white paper", "price": "", "status": "", "views": [{"src": 955, "wh": [2000, 1467], "bg": 1}, {"src": 956, "wh": [2000, 1181], "bg": 1}]},
+  {"id": "RCC_DC_33", "no": 33, "file": 965, "w": 7, "h": 5, "d": 1.25, "look": "A blue stick across two white discs, beside a strip of red script.", "mat": "Corrugated cardboard, printed red packaging, black packing tape, blue cardboard strips, white paper", "price": "", "status": "", "views": [{"src": 965, "wh": [2000, 1438], "bg": 1}, {"src": 966, "wh": [2000, 1210], "bg": 1}]},
+  {"id": "RCC_DC_34", "no": 34, "file": 977, "w": 7, "h": 4.5, "d": 1, "look": "A box closes over two book pages, with one slot cut to read through.", "mat": "Corrugated cardboard, paperback pages, printed orange strip, barcode, brown tape", "price": "", "status": "", "views": [{"src": 977, "wh": [2000, 1310], "bg": 1}, {"src": 978, "wh": [2000, 1035], "bg": 1}]},
+  {"id": "RCC_DC_35", "no": 35, "file": 994, "w": 5, "h": 3, "d": 1, "look": "A dedication page crossed by a yellow line, beside a red curve.", "mat": "Corrugated cardboard, paperback page, yellow strip, printed packaging", "price": "", "status": "", "views": [{"src": 994, "wh": [1858, 1169], "bg": 1}, {"src": 995, "wh": [2000, 1977], "photo": 1}]},
+  {"id": "RCC_DC_36", "no": 36, "file": 1003, "w": 3.25, "h": 1.5, "d": 1.25, "look": "The smallest piece: a red arc, a blue tear and a yellow line.", "mat": "Corrugated cardboard, printed packaging, yellow strip", "price": "", "status": "", "views": [{"src": 1003, "wh": [1436, 656], "bg": 1}, {"src": 1004, "wh": [1258, 828], "bg": 1}]}
+];
+</script>
+<script>
+{
+const $=id=>document.getElementById(id), hang=$("hang"), MAIL="johnsalisbury5@gmail.com";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, EASE="cubic-bezier(.2,.75,.1,1)", MS=700;
+const pad=n=>String(n).padStart(2,"0"), src=(f,t)=>`img/art/${f}${t?"-t":""}.webp`;
+const FR={.25:"¼",.5:"½",.75:"¾"};
+const inch=v=>{ const w=Math.floor(v), f=FR[v-w]||""; return (w||!f?w:"")+f; };
+const wh=p=>`${inch(p.w)} × ${inch(p.h)} in`;
+const size=p=>`About ${inch(p.w)} × ${inch(p.h)}${p.d?` × ${inch(p.d)}`:""} in`+(p.d?"":p.file===1001?", standing open":"");
+const cm=p=>[p.w,p.h,p.d].filter(Boolean).map(v=>v<1?(v*2.54).toFixed(1):Math.round(v*2.54)).join(" × ")+" cm";
+const ask=p=>`mailto:${MAIL}?subject=${encodeURIComponent(p.id)}`;
+const by=no=>ART.find(p=>p.no===+no);
+
+/* The wall: grouped by shape, then largest to smallest. One inner list per row; numbers are piece numbers. */
+const WALL=[
+  ["Square",[[1,2,3,4],[5,6,7,8,9,10],[11,12,13,14,15,16,17,18]]],
+  ["Upright",[[19,20,21,22],[23,24,25,26,27,28]]],
+  ["Wide",[[29,30,31],[32,33,34,35,36]]]
+];
+const order=WALL.flatMap(g=>g[1].flat()); ART.sort((a,b)=>order.indexOf(a.no)-order.indexOf(b.no));
+$("n").textContent=ART.length;
+const pieceHTML=(p,i)=>{ const [w,h]=p.views[0].wh;
+  return `<button class="pc" type="button" id="no-${pad(p.no)}" data-no="${p.no}" style="--w:${p.w}" aria-expanded="false" aria-label="${p.id}. ${p.look} ${wh(p)}">
+  <img src="${src(p.file,1)}" width="${w}" height="${h}" alt=""${i>7?' loading="lazy"':""} decoding="async"><span class="cp"><b>${p.id}</b><span>${p.status==="Sold"?"Sold":wh(p)}</span></span></button>`; };
+hang.innerHTML=WALL.map(([name,rows])=>`<section class="hgroup"><span class="lbl">${name}</span>${rows.map(l=>`<div class="hang">${l.map(n=>pieceHTML(by(n),order.indexOf(n))).join("")}</div>`).join("")}</section>`).join("");
+
+/* ---- Views of one piece: front, angle, size ---- */
+const POD=`<svg viewBox="0 0 45 60.6" aria-hidden="true"><rect x=".5" y=".5" width="44" height="59.6" rx="17" fill="#fff" stroke="#a9a6a1" stroke-width=".7"/><path d="M27.5 .5v59.6" stroke="#a9a6a1" stroke-width=".5"/><path d="M27.5 19v23" stroke="#a9a6a1" stroke-width="1.6" stroke-linecap="round"/><circle cx="17" cy="30" r=".9" fill="#a9a6a1"/></svg>`;
+/* One display size per piece, the same in every view: k = stage-width % per real inch */
+function kOf(p,big){ const [pw,ph]=p.views[0].wh, h=p.w*ph/pw, narrow=matchMedia("(max-width:820px)").matches; return Math.min(9,(narrow?52:58)/p.w,(narrow?(big?66:48):40)/h); }
+function widthOf(p,v,j,big){ const k=kOf(p,big), r=v.wh[0]/v.wh[1]; if(!j) return p.w*k; const [pw,ph]=p.views[0].wh, L=Math.max(p.w,p.w*ph/pw)*k, w=Math.min(L,L*r); return Math.min(w,44*r); }
+function scaleHTML(p,big){
+  const [pw,ph]=p.views[0].wh, k=kOf(p,big);
+  return `<div class="scale"><figure style="width:${(p.w*k).toFixed(2)}cqw"><img src="${src(p.file)}" width="${pw}" height="${ph}" alt=""><span class="dw">${inch(p.w)} in</span><span class="dh">${inch(p.h)} in</span></figure>
+    <figure class="pod" style="width:${(1.78*k).toFixed(2)}cqw">${POD}<figcaption>AirPods case,<br>for scale</figcaption></figure></div>`;
+}
+const viewsOf=p=>p.one?p.views:[...p.views,{scale:1}];
+const viewName=v=>v.scale?"Size":v.photo?"Detail":"View";
+function stageHTML(p,v,j,cls,lazy){
+  if(v.bg) return `<figure class="${cls} onbg" role="group" aria-label="View ${j+1}"><img class="bg" src="img/art/${v.src}-bg.webp" alt="${p.id}, ${j?"another view":"front"}, on the studio table"></figure>`;
+  const img=v.scale?scaleHTML(p,cls!=="stage"):`<img src="${src(v.src)}" width="${v.wh[0]}" height="${v.wh[1]}" style="width:${widthOf(p,v,j,cls!=="stage").toFixed(2)}cqw"${v.photo?' class="photo"':""} alt="${p.id}, ${j?"another view":"front"}"${lazy&&j?' loading="lazy"':""}>`;
+  return `<figure class="${cls}" role="group" aria-label="${viewName(v)} ${j+1}">${img}</figure>`;
+}
+const specHTML=p=>`<dl class="spec"><div><dt class="lbl">Materials</dt><dd>${p.mat}</dd></div><div><dt class="lbl">Size</dt><dd>${size(p)}<br>${cm(p)}</dd></div>${p.price?`<div><dt class="lbl">Price</dt><dd>${p.price}${p.status?" · "+p.status:""}</dd></div>`:p.status?`<div><dt class="lbl">Status</dt><dd>${p.status}</dd></div>`:""}</dl>`;
+
+/* ---- Open in place ---- */
+let cur=null, panel=null;
+const step=t=>t.clientWidth+18, idx=t=>Math.round(t.scrollLeft/Math.max(1,step(t)));
+const stop=()=>reduce?"auto":"smooth";
+function lastInRow(b){ const mid=e=>{ const q=e.getBoundingClientRect(); return q.top+q.height/2; }, m=mid(b);
+  return [...b.closest(".hgroup").querySelectorAll(".pc")].filter(e=>Math.abs(mid(e)-m)<4).pop()||b; }
+function count(){ if(!panel) return; const t=panel.querySelector(".track"), n=t.children.length, i=Math.min(n-1,idx(t));
+  panel.querySelector(".count").textContent=`${pad(i+1)} / ${pad(n)}`; panel.querySelector(".prev").disabled=i<=0; }
+const movers=()=>[...hang.querySelectorAll(".pc"),$("ask")];
+function settle(tops){ if(reduce) return; movers().forEach(e=>{ const dy=tops.get(e)-e.getBoundingClientRect().top;
+  if(Math.abs(dy)>1&&e.getBoundingClientRect().top<innerHeight*2) e.animate([{transform:`translateY(${dy}px)`},{transform:"none"}],{duration:MS,easing:EASE}); }); }
+function setHash(p){ try{ history.replaceState(null,"",p?"#no-"+pad(p.no):location.pathname+location.search); }catch(_){} }
+function shut(quiet){
+  if(!panel) return;
+  const b=cur, tops=quiet?null:new Map(movers().map(e=>[e,e.getBoundingClientRect().top]));
+  panel.remove(); panel=null; cur=null; b.classList.remove("on"); b.setAttribute("aria-expanded","false");
+  if(quiet) return;
+  settle(tops); setHash(null); b.focus({preventScroll:true});
+  const r=b.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) b.scrollIntoView({block:"center",behavior:stop()});
+}
+function open(b,still){
+  if(cur===b){ shut(); return; }
+  const p=by(b.dataset.no), from=b.querySelector("img").getBoundingClientRect(), y0=b.getBoundingClientRect().top;
+  const tops=new Map(movers().map(e=>[e,e.getBoundingClientRect().top]));
+  shut(true);
+  const el=document.createElement("article"); el.className="open"+(p.one?" single":""); el.setAttribute("aria-label",p.id);
+  const vs=viewsOf(p);
+  el.innerHTML=`<div class="media"><div class="track" tabindex="-1">${vs.map((v,j)=>stageHTML(p,v,j,"stage",1)).join("")}</div></div>
+  <div class="text"><h2 class="co">${p.id}</h2><p class="look">${p.look}</p>${specHTML(p)}
+    <a class="ask lbl" href="${ask(p)}">Ask about this piece</a>
+    <div class="controls"><button class="prev" type="button" aria-label="Previous view">←</button><span class="count lbl"></span><button class="next" type="button" aria-label="Next view">→</button>
+      <button class="fsbtn lbl" type="button">Full screen</button><button class="close lbl" type="button">Close</button></div></div>`;
+  lastInRow(b).after(el); panel=el; cur=b; b.classList.add("on"); b.setAttribute("aria-expanded","true"); count(); setHash(p);
+  scrollBy(0,b.getBoundingClientRect().top-y0);                        // keep the wall still under the pointer
+  el.querySelector(".track").addEventListener("scroll",count,{passive:true});
+  settle(tops);
+  const im=el.querySelector(".stage>img");
+  if(!reduce&&!still&&im&&p.views[0].bg) im.animate([{opacity:0},{opacity:1}],{duration:MS,easing:"ease-out"});
+  else if(!reduce&&!still&&im){                                             // the piece itself grows off the wall into the stage
+    const to=im.getBoundingClientRect(); im.src=src(p.file,1); const hi=new Image(); hi.onload=()=>{ im.src=hi.src; }; hi.src=src(p.file);
+    el.classList.add("flying");
+    im.animate([{transformOrigin:"0 0",transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width})`},{transformOrigin:"0 0",transform:"none"}],{duration:MS,easing:EASE}).finished.catch(()=>{}).then(()=>el.classList.remove("flying"));
+  }
+  setTimeout(()=>{ if(panel===el) scrollTo({top:el.getBoundingClientRect().top+scrollY-24,behavior:still?"auto":stop()}); },still?0:160);
+}
+const slide=d=>{ const t=panel.querySelector(".track"); t.scrollTo({left:Math.max(0,Math.min(t.children.length-1,idx(t)+d))*step(t),behavior:stop()}); };
+hang.addEventListener("click",e=>{
+  const b=e.target.closest(".pc"); if(b){ open(b); return; }
+  if(!panel) return;
+  if(e.target.closest(".prev")) slide(-1);
+  else if(e.target.closest(".next")){ const t=panel.querySelector(".track"); idx(t)>=t.children.length-1?t.scrollTo({left:0,behavior:stop()}):slide(1); }
+  else if(e.target.closest(".close")) shut();
+  else if(e.target.closest(".fsbtn")||e.target.closest(".stage")) fsOpen();
+});
+let rz=0; addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(!panel) return; const b=cur, el=panel; el.remove(); lastInRow(b).after(el); },150); });
+
+/* ---- Full screen ---- */
+const fs=$("fs"), ft=$("fsTrack"), fb=$("fsBody"); let fp=null, last=-1;
+const fi=()=>Math.round(ft.scrollLeft/Math.max(1,ft.clientWidth));
+const nextOf=p=>ART[ART.indexOf(p)+1]||null;
+function fsUI(){
+  if(!fp) return; const n=ft.children.length, i=Math.min(n-1,fi()); if(i===last) return; last=i;
+  $("fsProg").innerHTML=viewsOf(fp).map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("");
+  $("fsPrev").disabled=i<=0; const nx=$("fsNext"), q=nextOf(fp);
+  if(i>=n-1){ nx.classList.add("pill"); nx.innerHTML=q?`<span>Next: ${q.id}</span> →`:"<span>Done</span> ✕"; nx.setAttribute("aria-label",q?`Next piece, ${q.id}`:"Done, close"); }
+  else { nx.classList.remove("pill"); nx.innerHTML="<span>→</span>"; nx.setAttribute("aria-label","Next view"); }
+}
+function fsFill(p,i){
+  fp=p; last=-1;
+  ft.innerHTML=viewsOf(p).map((v,j)=>`<div class="fs-slide">${stageHTML(p,v,j,"fs-frame stage")}</div>`).join("");
+  $("fsId").textContent=p.id; $("fsCount").innerHTML=`${pad(ART.indexOf(p)+1)}<span>/ ${ART.length}</span>`;
+  fb.innerHTML=`<h2>${p.look}</h2>${specHTML(p)}<a class="ask lbl" href="${ask(p)}">Ask about this piece</a>`; fb.scrollTop=0;
+  ft.scrollLeft=i*ft.clientWidth; fsUI();
+}
+function fly(node,a,b,done){
+  node.style.cssText+=`;position:fixed;left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px;aspect-ratio:auto;margin:0;z-index:60;transform-origin:0 0;pointer-events:none;flex:none;visibility:visible`;
+  document.body.appendChild(node);
+  node.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},{transform:"none"}],{duration:560,easing:EASE}).finished.catch(()=>{}).then(()=>{ done(); node.remove(); });
+}
+function fsOpen(){
+  if(fp||!panel) return; const t=panel.querySelector(".track"), i=idx(t), s=t.children[i], a=s.getBoundingClientRect();
+  fs.hidden=false; document.documentElement.style.overflow="hidden"; fsFill(by(cur.dataset.no),i);
+  const d=ft.children[i].firstElementChild, b=d.getBoundingClientRect();
+  if(!reduce&&b.width){ d.style.visibility="hidden"; fly(s.cloneNode(true),a,b,()=>{ d.style.visibility=""; }); }
+  requestAnimationFrame(()=>fs.classList.add("show")); $("fsClose").focus({preventScroll:true});
+}
+function fsExit(){
+  if(!fp) return; const p=fp, i=fi(), f=ft.children[i]&&ft.children[i].firstElementChild, a=f&&f.getBoundingClientRect(); fp=null;
+  document.documentElement.style.overflow="";
+  if(!cur||by(cur.dataset.no)!==p) open($("no-"+pad(p.no)),true);
+  scrollTo(0,panel.getBoundingClientRect().top+scrollY-24);
+  const t=panel.querySelector(".track"); t.scrollTo({left:i*step(t),behavior:"instant"}); count();
+  const s=t.children[i], b=s.getBoundingClientRect(), done=()=>{ fs.hidden=true; ft.innerHTML=""; };
+  fs.classList.remove("show");
+  if(!reduce&&a&&b.width){ const g=f.cloneNode(true); f.style.visibility="hidden"; s.style.visibility="hidden"; fly(g,a,b,()=>{ s.style.visibility=""; done(); }); } else done();
+  const c=panel.querySelector(".fsbtn"); c.focus({preventScroll:true});
+}
+function fsMove(d){
+  const n=ft.children.length, i=fi();
+  if(d>0&&i>=n-1){ const q=nextOf(fp); if(!q){ fsExit(); return; }
+    const st=document.querySelector(".fs-stage"); st.style.transition="opacity .3s"; st.style.opacity="0"; fb.classList.add("swap");
+    setTimeout(()=>{ if(!fp) return; fsFill(q,0); st.style.opacity="1"; fb.classList.remove("swap"); },reduce?0:320); return; }
+  ft.scrollTo({left:Math.max(0,i+d)*ft.clientWidth,behavior:stop()});
+}
+ft.addEventListener("scroll",fsUI,{passive:true});
+ft.addEventListener("click",()=>fsMove(1));
+$("fsPrev").addEventListener("click",()=>fsMove(-1)); $("fsNext").addEventListener("click",()=>fsMove(1)); $("fsClose").addEventListener("click",fsExit);
+fs.addEventListener("keydown",e=>{ if(e.key!=="Tab") return; const f=[...fs.querySelectorAll("button:not(:disabled),a")]; const a=f[0], z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); } });
+addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey) return; const k=e.key;
+  if(fp){ if(k==="Escape"||k==="f"||k==="F"){ e.preventDefault(); fsExit(); } else if(k==="ArrowRight"){ e.preventDefault(); fsMove(1); } else if(k==="ArrowLeft"){ e.preventDefault(); fsMove(-1); } return; }
+  if(!panel) return;
+  if(k==="Escape") shut(); else if(k==="f"||k==="F") fsOpen(); else if(k==="ArrowRight"){ e.preventDefault(); slide(1); } else if(k==="ArrowLeft"){ e.preventDefault(); slide(-1); }
+});
+
+/* A link to #no-07 opens that piece */
+const m=location.hash.match(/^#no-(\d+)$/); if(m&&by(m[1])) addEventListener("load",()=>open($("no-"+pad(+m[1])),true));
+}
+</script>
+</body>
+</html>

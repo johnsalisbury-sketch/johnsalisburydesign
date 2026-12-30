@@ -1887,4 +1887,33 @@ PHONE.addEventListener("change",()=>{ if(!PHONE.matches&&mvKey) mvClose(); });
   });
 })();
 </script>
+<style>
+.top{position:relative}
+.top .name{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.name-menu{position:absolute;left:-14px;top:calc(100% - 16px);z-index:20;background:var(--paper);border:1px solid var(--g2);border-radius:4px;box-shadow:0 14px 32px -12px rgba(17,17,16,.28);transform-origin:14px 0;animation:nm .28s cubic-bezier(.2,.75,.1,1)}
+.name-menu a{display:block;padding:13px 22px 13px 14px;color:var(--ink);text-decoration:none;font-weight:500;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.name-menu a:hover,.name-menu a:focus-visible,.name-menu a.over{color:var(--accent)}
+@keyframes nm{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.name-menu{animation:none}}
+</style>
+<script>
+/* Press and hold the name (or focus it and press Down) for a small menu to the art page. A normal click still goes home. */
+{
+  const n=document.querySelector(".top .name"), HOLD=500; let t=0, menu=null, held=false, x=0, y=0;
+  const hide=()=>{ if(menu){ menu.remove(); menu=null; } };
+  const show=()=>{ hide(); menu=document.createElement("div"); menu.className="name-menu"; menu.innerHTML='<a href="/art">Art</a>'; n.after(menu); };
+  const at=e=>{ const q=document.elementFromPoint(e.clientX,e.clientY); return menu&&q&&q.closest(".name-menu a"); };
+  n.draggable=false;
+  n.addEventListener("dragstart",e=>e.preventDefault());
+  n.addEventListener("contextmenu",e=>{ if(held||t) e.preventDefault(); });
+  n.addEventListener("pointerdown",e=>{ if(e.button) return; held=false; x=e.clientX; y=e.clientY; clearTimeout(t); t=setTimeout(()=>{ t=0; held=true; show(); },HOLD); });
+  addEventListener("pointermove",e=>{ if(t&&Math.hypot(e.clientX-x,e.clientY-y)>10){ clearTimeout(t); t=0; } if(held&&menu){ const a=at(e); menu.firstChild.classList.toggle("over",!!a); } });
+  addEventListener("pointerup",e=>{ clearTimeout(t); t=0; if(held){ const a=at(e); if(a) location.href=a.href; setTimeout(()=>{ held=false; },60); } });
+  addEventListener("pointercancel",()=>{ clearTimeout(t); t=0; held=false; });
+  n.addEventListener("click",e=>{ if(held) e.preventDefault(); });
+  n.addEventListener("keydown",e=>{ if(e.key==="ArrowDown"){ e.preventDefault(); show(); menu.firstChild.focus(); } });
+  addEventListener("pointerdown",e=>{ if(menu&&!e.target.closest(".name-menu,.top .name")) hide(); });
+  addEventListener("keydown",e=>{ if(e.key==="Escape"&&menu){ hide(); n.focus(); } });
+}
+</script>
 </body></html>
